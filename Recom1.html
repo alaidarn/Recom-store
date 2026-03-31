@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Recom Store | Камера мен бейне жабдықтар дүкені</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #1d1d1f;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Modern variables */
+        :root {
+            --primary: #0071e3;
+            --primary-dark: #005bb5;
+            --primary-light: #e8f2ff;
+            --text-primary: #1d1d1f;
+            --text-secondary: #6e6e73;
+            --border-light: #e8e8ed;
+            --bg-gray: #f5f5f7;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.08);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 12px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Mobile-first */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: 48px;
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-size: 32px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 36px;
+            }
+            h2 {
+                font-size: 28px;
+            }
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border-radius: 980px;
+            font-weight: 500;
+            font-size: 16px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: scale(1.02);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border-light);
+            color: var(--text-primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--bg-gray);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            background: #20b859;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .menu-icon {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 24px;
+                gap: 20px;
+                box-shadow: var(--shadow-md);
+                border-bottom: 1px solid var(--border-light);
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .menu-icon {
+                display: block;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #fafcff 0%, #f0f5fe 100%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: var(--radius-lg);
+        }
+
+        @media (max-width: 768px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+        }
+
+        /* Benefits */
+        .benefits {
+            padding: 80px 0;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 32px;
+        }
+
+        .benefit-card {
+            text-align: center;
+            padding: 32px 24px;
+            background: var(--bg-gray);
+            border-radius: var(--radius-md);
+            transition: transform 0.3s;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .benefit-icon {
+            font-size: 40px;
+            margin-bottom: 16px;
+        }
+
+        .benefit-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .benefit-card p {
+            color: var(--text-secondary);
+        }
+
+        /* Product Grid */
+        .products {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-light);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .product-image {
+            background: var(--bg-gray);
+            padding: 32px;
+            text-align: center;
+            font-size: 64px;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .product-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 12px 0;
+        }
+
+        .installment {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .product-actions .btn {
+            flex: 1;
+            justify-content: center;
+            padding: 10px;
+            font-size: 14px;
+        }
+
+        /* Video Section */
+        .video-section {
+            padding: 80px 0;
+            background: var(--bg-gray);
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .video-card {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background: white;
+        }
+
+        .video-thumb {
+            background: #1d1d1f;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .video-thumb i {
+            font-size: 48px;
+            color: white;
+            transition: transform 0.2s;
+        }
+
+        .video-thumb:hover i {
+            transform: scale(1.1);
+        }
+
+        .video-info {
+            padding: 16px;
+        }
+
+        /* Reviews */
+        .reviews {
+            padding: 80px 0;
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .review-card {
+            background: var(--bg-gray);
+            border-radius: var(--radius-md);
+            padding: 24px;
+        }
+
+        .review-stars {
+            color: #ffb800;
+            margin-bottom: 16px;
+        }
+
+        .review-text {
+            font-size: 16px;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .review-avatar {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* Blog */
+        .blog {
+            padding: 80px 0;
+            background: var(--bg-gray);
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .blog-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-light), #fff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .blog-content {
+            padding: 24px;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+        }
+
+        .contact-info {
+            background: var(--bg-gray);
+            padding: 32px;
+            border-radius: var(--radius-md);
+        }
+
+        .whatsapp-large {
+            background: #25D366;
+            color: white;
+            padding: 20px;
+            border-radius: var(--radius-md);
+            text-align: center;
+            margin-top: 24px;
+        }
+
+        .instagram-feed {
+            background: var(--bg-gray);
+            padding: 32px;
+            border-radius: var(--radius-md);
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Footer */
+        .footer {
+            background: #1d1d1f;
+            color: #fff;
+            padding: 48px 0 24px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="#" class="logo">recom.<span>store</span></a>
+        <div class="menu-icon" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="#home">Басты бет</a>
+            <a href="#catalog">Каталог</a>
+            <a href="#blog">Блог</a>
+            <a href="#reviews">Пікірлер</a>
+            <a href="#contact">Байланыс</a>
+            <a href="#" class="btn btn-outline" style="padding: 8px 20px;">🛒 Себет</a>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <h1>Кәсіби камералар<br>және бейне жабдықтар</h1>
+                    <p>Sony, Canon, DJI, Fujifilm — тек түпнұсқа өнімдер. Kaspi бойынша бөліп төлеу, 1 күнде жеткізу</p>
+                    <div class="hero-buttons">
+                        <a href="#catalog" class="btn btn-primary">📷 Каталогты көру</a>
+                        <a href="https://wa.me/77071234567" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp арқылы жазу</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://placehold.co/600x400/e8f2ff/0071e3?text=Sony+Canon+DJI" alt="Камералар">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits">
+        <div class="container">
+            <h2 style="text-align: center;">Неліктен recom.store?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">🚚</div>
+                    <h3>Жылдам жеткізу</h3>
+                    <p>1-2 күн ішінде Қазақстан бойынша жеткізу</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">💳</div>
+                    <h3>Kaspi бөліп төлеу</h3>
+                    <p>0% - 3,6,12 айға бөліп төлеу мүмкіндігі</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">✅</div>
+                    <h3>Түпнұсқа өнімдер</h3>
+                    <p>Ресми дистрибьюторлардан кепілдемемен</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🔧</div>
+                    <h3>1 жыл кепілдік</h3>
+                    <p>Сервистік қолдау және кепілдік қызмет</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products / Catalog -->
+    <section id="catalog" class="products">
+        <div class="container">
+            <div class="section-header">
+                <h2>Танымал өнімдер</h2>
+                <a href="#" class="btn btn-outline">Барлығын көру →</a>
+            </div>
+            <div class="product-grid" id="productGrid"></div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="video-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 48px;">Өнім демосы</h2>
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-thumb" onclick="playVideo(this)">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="video-info">
+                        <h3>Sony A7 IV - толық шолу</h3>
+                        <p>4K 60fps, жаңа автофокус жүйесі</p>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumb" onclick="playVideo(this)">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="video-info">
+                        <h3>DJI RS 3 Pro - тұрақтандыру</h3>
+                        <p>Кәсіби гимбалды орнату</p>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumb" onclick="playVideo(this)">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="video-info">
+                        <h3>Canon R6 Mark II - портрет түсірілімі</h3>
+                        <p>Жарықтағы үздік өнімділік</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section id="reviews" class="reviews">
+        <div class="container">
+            <h2 style="text-align: center;">Клиенттердің пікірлері</h2>
+            <div class="review-grid" id="reviewGrid"></div>
+        </div>
+    </section>
+
+    <!-- Blog -->
+    <section id="blog" class="blog">
+        <div class="container">
+            <div class="section-header">
+                <h2>Блог және кеңестер</h2>
+                <a href="#" class="btn btn-outline">Барлық мақалалар →</a>
+            </div>
+            <div class="blog-grid" id="blogGrid"></div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Байланыс ақпараты</h3>
+                    <p style="margin: 20px 0;"><i class="fas fa-phone"></i> +7 (707) 123-45-67</p>
+                    <p><i class="fas fa-envelope"></i> info@recom.store</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Алматы, Достық 85</p>
+                    
+                    <div class="whatsapp-large">
+                        <i class="fab fa-whatsapp" style="font-size: 32px;"></i>
+                        <h3 style="margin: 12px 0;">WhatsApp арқылы сұрақ қойыңыз</h3>
+                        <p>Жауап 5 минут ішінде</p>
+                        <a href="https://wa.me/77071234567" class="btn" style="background: white; color: #25D366; margin-top: 16px;">Жазу <i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="instagram-feed">
+                    <i class="fab fa-instagram" style="font-size: 48px; color: #E4405F;"></i>
+                    <h3>@recom.store_kz</h3>
+                    <p>Instagram-да бізге жазылыңыз</p>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 24px;">
+                        <div style="background: #ddd; height: 100px; border-radius: 12px;"></div>
+                        <div style="background: #ddd; height: 100px; border-radius: 12px;"></div>
+                        <div style="background: #ddd; height: 100px; border-radius: 12px;"></div>
+                    </div>
+                    <a href="#" class="https://www.instagram.com/recom.store?igsh=MXZ2bnMxdDJrenh1bw==" style="margin-top: 20px;">Instagram-да қарау</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Badges -->
+    <div style="background: var(--bg-gray); padding: 40px 0;">
+        <div class="container">
+            <div style="display: flex; justify-content: center; gap: 32px; flex-wrap: wrap;">
+                <span><i class="fas fa-shield-alt"></i> Түпнұсқа өнімдер</span>
+                <span><i class="fas fa-wrench"></i> 1 жыл кепілдік</span>
+                <span><i class="fas fa-credit-card"></i> Kaspi бөліп төлеу</span>
+                <span><i class="fas fa-truck"></i> Жеткізу қызметі</span>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px;">
+            <div>
+                <h3>recom.store</h3>
+                <p>Камералар мен бейне жабдықтардың ресми дистрибьюторы</p>
+            </div>
+            <div>
+                <h4>Каталог</h4>
+                <p>Камералар</p>
+                <p>Объективтер</p>
+                <p>Видео жабдықтар</p>
+                <p>Аксессуарлар</p>
+            </div>
+            <div>
+                <h4>Қолдау</h4>
+                <p>Жеткізу шарттары</p>
+                <p>Қайтару саясаты</p>
+                <p>Кепілдік</p>
+            </div>
+            <div>
+                <h4>Бізбен байланыс</h4>
+                <p><i class="https://wa.me/77763390610"></i> WhatsApp</p>
+                <p><i class="https://www.instagram.com/recom.store?igsh=MXZ2bnMxdDJrenh1bw=="></i> Instagram</p>
+                <p><i class="fab fa-telegram"></i> Telegram</p>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid #333;">
+            <p>© 2025 recom.store - Казақстандағы камералар дүкені</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    function toggleMenu() {
+        const navLinks = document.getElementById('navLinks');
+        navLinks.classList.toggle('active');
+    }
+
+    // Product Data
+    const products = [
+        { name: "Sony A7 IV", price: 890000, installment: "74 167 ₸/ай", image: "📷", category: "cameras" },
+        { name: "Canon EOS R6", price: 780000, installment: "65 000 ₸/ай", image: "📸", category: "cameras" },
+        { name: "DJI RS 3 Pro", price: 320000, installment: "26 667 ₸/ай", image: "🎥", category: "video" },
+        { name: "Sony 24-70mm f/2.8", price: 450000, installment: "37 500 ₸/ай", image: "🔍", category: "lenses" }
+    ];
+
+    // Render Products
+    const productGrid = document.getElementById('productGrid');
+    if (productGrid) {
+        products.forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <div class="product-image">${product.image}</div>
+                <div class="product-info">
+                    <h3 class="product-title">${product.name}</h3>
+                    <div class="product-price">${product.price.toLocaleString()} ₸</div>
+                    <div class="installment">Kaspi бойынша: ${product.installment}</div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary" onclick="addToCart('${product.name}')">Сатып алу</button>
+                        <button class="btn btn-outline" onclick="whatsappOrder('${product.name}')"><i class="fab fa-whatsapp"></i></button>
+                    </div>
+                </div>
+            `;
+            productGrid.appendChild(card);
+        });
+    }
+
+    // Reviews Data
+    const reviews = [
+        { name: "Айгерім С.", text: "Sony A7 IV сатып алдым, өте қуаныштымын! Жеткізу тез болды, кепілдік картасы берілді. Кәсіби түсірілім үшін тамаша камера.", stars: 5, avatar: "А" },
+        { name: "Ержан М.", text: "DJI гимбалды жалға алдым, сапасы жағынан керемет. Қызметкерлер көмектесті, барлығын түсіндірді. Ұсынамын!", stars: 5, avatar: "Е" },
+        { name: "Дана К.", text: "Камераға аксессуарлар сатып алдым. Түпнұсқа өнімдер, бағасы нарықтағы ең төмен. Келесіде камераны да осы жерден аламын.", stars: 5, avatar: "Д" }
+    ];
+
+    const reviewGrid = document.getElementById('reviewGrid');
+    if (reviewGrid) {
+        reviews.forEach(review => {
+            const card = document.createElement('div');
+            card.className = 'review-card';
+            let stars = '';
+            for (let i = 0; i < review.stars; i++) stars += '★';
+            for (let i = review.stars; i < 5; i++) stars += '☆';
+            card.innerHTML = `
+                <div class="review-stars">${stars}</div>
+                <p class="review-text">"${review.text}"</p>
+                <div class="review-author">
+                    <div class="review-avatar">${review.avatar}</div>
+                    <div><strong>${review.name}</strong><br>клиент</div>
+                </div>
+            `;
+            reviewGrid.appendChild(card);
+        });
+    }
+
+    // Blog Data
+    const blogs = [
+        { title: "Vlog үшін қандай камера таңдау керек?", desc: "Sony ZV-E10, Canon G7 X Mark III салыстыру", icon: "🎥" },
+        { title: "Объективтер туралы 10 факт", desc: "Кәсіби фотографтардың кеңестері", icon: "🔍" },
+        { title: "Бейне түсірілімде жарықты қалай орнатуға болады?", desc: "Жарық схемалары мен құралдар", icon: "💡" }
+    ];
+
+    const blogGrid = document.getElementById('blogGrid');
+    if (blogGrid) {
+        blogs.forEach(blog => {
+            const card = document.createElement('div');
+            card.className = 'blog-card';
+            card.innerHTML = `
+                <div class="blog-image">${blog.icon}</div>
+                <div class="blog-content">
+                    <h3>${blog.title}</h3>
+                    <p style="color: var(--text-secondary);">${blog.desc}</p>
+                    <a href="#" style="color: var(--primary); text-decoration: none; margin-top: 16px; display: inline-block;">Толығырақ →</a>
+                </div>
+            `;
+            blogGrid.appendChild(card);
+        });
+    }
+
+    // Utility functions
+    function addToCart(productName) {
+        alert(`${productName} себетке қосылды!`);
+    }
+
+    function whatsappOrder(productName) {
+        window.open(`https://wa.me/77071234567?text=Сәлем! ${productName} туралы сұрағым бар`, '_blank');
+    }
+
+    function playVideo(element) {
+        alert("Видео демо: Біздің YouTube каналымызда толық нұсқасын көре аласыз. Скоро!");
+    }
+
+    // Scroll animation
+    const observerOptions = { threshold: 0.1 };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animate-on-scroll');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('section, .benefit-card, .product-card, .review-card, .blog-card').forEach(el => {
+        observer.observe(el);
+    });
+</script>
+</body>
+</html>
